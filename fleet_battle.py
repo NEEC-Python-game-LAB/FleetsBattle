@@ -185,11 +185,22 @@ class Fleet:
     def __init__(self, ships, size=SIZE):
         self.ships = ships
         self.size = size
-        self.ammo = {k: w.limit for k, w in WEAPONS.items()}
+
+        # 艦隊内の兵装ごとの搭載数を集計
+        weapon_counts = Counter(
+            key for ship in self.ships for key in ship.weapons
+        )
+
+        # 基本使用回数×搭載艦艇数
+        # 弾薬は艦隊全体で共有し、撃沈によって減少しない
+        self.ammo = {
+            k: None if w.limit is None else w.limit * weapon_counts[k]
+            for k, w in WEAPONS.items()
+        }
+
         self.radar_logs = []
         self.radar_contacts: dict[tuple[int, int], RadarContact] = {}
-        self.radar_last_scan = None  # (兵装名, 探知した艦影マス数)
-
+        self.radar_last_scan = None
     def advance_radar_time(self):
         """プレイヤーの有効な行動が1回終わったら既存の探知情報を減衰させる。"""
         expired = []

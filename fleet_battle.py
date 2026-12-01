@@ -338,7 +338,7 @@ SINKING = r'''
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                  ENEMY SUNK!
 '''
-
+OWN_SINKING = SINKING.replace('ENEMY SUNK!', 'OUR SHIP SUNK!')
 
 def animation(ascii_art, enabled=True):
     if enabled:
@@ -585,7 +585,7 @@ def cpu_turn(cpu, player, shots, animations):
           {'hit': '命中！', 'sunk': '撃沈！', 'miss': '外れ', 'near': '至近弾！'}[outcome])
     if sunk:
         print('こちらの', sunk.name, 'が撃沈されました！')
-        animation(SINKING, animations)
+        animation(OWN_SINKING, animations)
 
 
 def make_debug_enemy_fleet(size):
